@@ -17,6 +17,22 @@ class Character{
 
     }
 
+    attack(opponent){
+        const damage = Math.max(1, this.attackPower - opponent.defense)
+        opponent.takeDamage(damage);
+        return damage;
+    }
+
+    takeDamage(dmgAmount){
+        this.health = Math.max(0, this.health - dmgAmount);
+    }
+    heal(value){
+        this.health = Math.min(this.health + value);
+
+    }
+    isAlive(){
+        return this.health > 0;
+    }
 }
 
 // write a function that would grab a user'
